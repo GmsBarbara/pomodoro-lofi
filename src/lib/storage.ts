@@ -1,6 +1,6 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import type { Session } from "../domain/history";
-import { defaultSettings, type Settings } from "../domain/timer";
+import { defaultSettings, parseYoutube, type Settings } from "../domain/timer";
 
 const SETTINGS_KEY = "pomodoro:settings";
 const SESSIONS_KEY = "pomodoro:sessions";
@@ -15,7 +15,10 @@ async function readJson<T>(key: string, fallback: T): Promise<T> {
 }
 
 export async function loadSettings(): Promise<Settings> {
-  return { ...defaultSettings, ...(await readJson<Partial<Settings>>(SETTINGS_KEY, {})) };
+  const saved = await readJson<Partial<Settings>>(SETTINGS_KEY, {});
+  // Um link salvo que não é mais aceito volta para a rádio padrão.
+  if (saved.lofiUrl !== undefined && !parseYoutube(saved.lofiUrl)) delete saved.lofiUrl;
+  return { ...defaultSettings, ...saved };
 }
 
 export function saveSettings(settings: Settings) {
