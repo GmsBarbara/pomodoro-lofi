@@ -36,8 +36,8 @@ export type TimerAction =
   | { type: "restartCycle" }
   | { type: "updateSettings"; settings: Partial<Settings> };
 
-/** Live do canal Lofi Girl: o endereço continua valendo mesmo quando a transmissão reinicia. */
-export const DEFAULT_LOFI_URL = "https://www.youtube.com/channel/UCSJ4gkVC6NrvII8umztf0Ow/live";
+/** Rádio "lofi hip hop radio - beats to relax/study to", do canal Lofi Girl. */
+export const DEFAULT_LOFI_URL = "https://www.youtube.com/watch?v=rFZHOHl-L8A";
 
 export const defaultSettings: Settings = {
   focusMinutes: 25,
@@ -178,22 +178,17 @@ export function formatClock(ms: number): string {
   return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
 }
 
-export type YoutubeSource = { kind: "video" | "channel"; id: string };
+export type YoutubeSource = { id: string };
 
-/** Entende links do YouTube: watch, youtu.be, embed, live, shorts, canal ou só o id do vídeo. */
+/** Entende links de vídeo ou live do YouTube (watch, youtu.be, embed, live, shorts) ou só o id. */
 export function parseYoutube(input: string): YoutubeSource | null {
   const value = input.trim();
-  if (/^[\w-]{11}$/.test(value)) return { kind: "video", id: value };
-  const channel = value.match(/(?:channel\/|[?&]channel=)(UC[\w-]{22})/);
-  if (channel) return { kind: "channel", id: channel[1] };
+  if (/^[\w-]{11}$/.test(value)) return { id: value };
   const video = value.match(/(?:[?&]v=|youtu\.be\/|embed\/|live\/|shorts\/)([\w-]{11})(?![\w-])/);
-  return video ? { kind: "video", id: video[1] } : null;
+  return video ? { id: video[1] } : null;
 }
 
 /** Endereço do player embutido, com a API de comandos ligada (play e pause por mensagem). */
 export function embedUrl(source: YoutubeSource): string {
-  const params = "enablejsapi=1&rel=0&playsinline=1";
-  return source.kind === "channel"
-    ? `https://www.youtube.com/embed/live_stream?channel=${source.id}&${params}`
-    : `https://www.youtube.com/embed/${source.id}?${params}`;
+  return `https://www.youtube.com/embed/${source.id}?enablejsapi=1&rel=0&playsinline=1`;
 }

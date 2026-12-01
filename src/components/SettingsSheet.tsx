@@ -93,7 +93,7 @@ export function SettingsSheet({ visible, settings, onChange, onClose }: Props) {
               style={[styles.input, !linkValid && styles.inputError]}
               accessibilityLabel="Link do YouTube"
             />
-            {!linkValid && <Text style={styles.error}>Cole um link de vídeo ou live do YouTube.</Text>}
+            {!linkValid && <Text style={styles.error}>Cole o link de um vídeo ou de uma live do YouTube.</Text>}
             <Pressable onPress={() => setLink(DEFAULT_LOFI_URL)} accessibilityRole="button">
               <Text style={styles.link}>Voltar para a rádio lofi padrão</Text>
             </Pressable>

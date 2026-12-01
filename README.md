@@ -8,7 +8,7 @@ App de foco com o método Pomodoro, feito em **React Native + Expo** e **TypeScr
 
 - Ciclo completo: foco, pausas curtas e pausa longa depois de N pomodoros, com durações ajustáveis.
 - Cerejeira em SVG que cresce com o ciclo: galhos aparecem durante os focos, flores abrem e as pétalas caem nas pausas.
-- Player do YouTube integrado. Por padrão toca a live do canal Lofi Girl, e aceita qualquer link de vídeo, live ou canal.
+- Player do YouTube integrado. Por padrão toca a rádio da Lofi Girl, e aceita qualquer link de vídeo ou live.
 - O lofi começa sozinho quando o foco começa e para nas pausas. Dá para desligar isso nos ajustes.
 - Notificação quando a etapa termina, mesmo com o app em segundo plano, além de vibração e tela acesa durante o foco.
 - Resumo do dia: pomodoros concluídos, minutos de foco e dias seguidos. Fica salvo no aparelho.

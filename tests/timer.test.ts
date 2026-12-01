@@ -135,24 +135,16 @@ describe("parseYoutube", () => {
     ["https://www.youtube.com/embed/dQw4w9WgXcQ", "dQw4w9WgXcQ"],
     ["dQw4w9WgXcQ", "dQw4w9WgXcQ"],
   ])("aceita %s", (input, id) => {
-    expect(parseYoutube(input)).toEqual({ kind: "video", id });
+    expect(parseYoutube(input)).toEqual({ id });
   });
 
-  it("aceita o link da live de um canal", () => {
-    expect(parseYoutube("https://www.youtube.com/channel/UCSJ4gkVC6NrvII8umztf0Ow/live")).toEqual({
-      kind: "channel",
-      id: "UCSJ4gkVC6NrvII8umztf0Ow",
-    });
-  });
-
-  it.each(["", "https://vimeo.com/123", "não é link"])("recusa %p", (input) => {
+  it.each(["", "https://vimeo.com/123", "não é link", "https://www.youtube.com/@LofiGirl"])("recusa %p", (input) => {
     expect(parseYoutube(input)).toBeNull();
   });
 
   it("monta o endereço do player com a API ligada", () => {
-    expect(embedUrl({ kind: "video", id: "dQw4w9WgXcQ" })).toContain("/embed/dQw4w9WgXcQ?enablejsapi=1");
-    expect(embedUrl({ kind: "channel", id: "UCSJ4gkVC6NrvII8umztf0Ow" })).toContain(
-      "/embed/live_stream?channel=UCSJ4gkVC6NrvII8umztf0Ow&enablejsapi=1",
+    expect(embedUrl({ id: "dQw4w9WgXcQ" })).toBe(
+      "https://www.youtube.com/embed/dQw4w9WgXcQ?enablejsapi=1&rel=0&playsinline=1",
     );
   });
 });
