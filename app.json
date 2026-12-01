@@ -1,0 +1,40 @@
+{
+  "expo": {
+    "name": "Sakura",
+    "slug": "pomodoro-lofi",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#170a0e",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "io.github.gmsbarbara.sakura"
+    },
+    "android": {
+      "package": "io.github.gmsbarbara.sakura",
+      "adaptiveIcon": {
+        "backgroundColor": "#170a0e",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "output": "single",
+      "name": "Sakura · Pomodoro com lofi",
+      "shortName": "Sakura",
+      "themeColor": "#170a0e",
+      "backgroundColor": "#170a0e"
+    },
+    "plugins": [
+      "expo-notifications",
+      "expo-asset"
+    ],
+    "experiments": {
+      "baseUrl": "/pomodoro-lofi"
+    }
+  }
+}
